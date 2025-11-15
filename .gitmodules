@@ -1,0 +1,30 @@
+[submodule "FlipsAlias"]
+	path = FlipsAlias
+	url = .\\FlipsAlias\\
+[submodule "FlipsChatGame"]
+	path = FlipsChatGame
+	url = .\\FlipsChatGame\\
+[submodule "FlipsFun"]
+	path = FlipsFun
+	url = .\\FlipsFun\\
+[submodule "FlipsLibs"]
+	path = FlipsLibs
+	url = .\\FlipsLibs\\
+[submodule "FlipsLoader"]
+	path = FlipsLoader
+	url = .\\FlipsLoader\\
+[submodule "FlipsPerms"]
+	path = FlipsPerms
+	url = .\\FlipsPerms\\
+[submodule "FlipsPocketHomes"]
+	path = FlipsPocketHomes
+	url = .\\FlipsPocketHomes\\
+[submodule "FlipsRPG"]
+	path = FlipsRPG
+	url = .\\FlipsRPG\\
+[submodule "FlipsTimer"]
+	path = FlipsTimer
+	url = .\\FlipsTimer\\
+[submodule "Plugger"]
+	path = Plugger
+	url = .\\Plugger\\
