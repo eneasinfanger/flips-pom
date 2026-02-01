@@ -19,7 +19,7 @@
         <module>FlipsTimer</module>
         <module>FlipsPerms</module>
         <module>FlipsRPG</module>
-        <module>Plugger</module>
+        <module>FlipsPlugger</module>
         <module>FlipsPocketHomes</module>
 
         <!-- MUST ALWAYS BE LAST -->
