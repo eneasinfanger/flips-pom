@@ -13,6 +13,7 @@
     <modules>
         <module>FlipsAlias</module>
         <module>FlipsChatGame</module>
+        <module>FlipsAiRpg</module>
         <module>FlipsFun</module>
         <module>FlipsLibs</module>
         <module>FlipsLoader</module>
@@ -29,12 +30,12 @@
     <build>
         <defaultGoal>clean package</defaultGoal>
         <plugins>
-<!--            <plugin>-->
-<!--                <artifactId>maven-clean-plugin</artifactId>-->
-<!--                <configuration>-->
-<!--                    <skip>true</skip>-->
-<!--                </configuration>-->
-<!--            </plugin>-->
+            <!--            <plugin>-->
+            <!--                <artifactId>maven-clean-plugin</artifactId>-->
+            <!--                <configuration>-->
+            <!--                    <skip>true</skip>-->
+            <!--                </configuration>-->
+            <!--            </plugin>-->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -66,14 +67,14 @@
                         <goals>
                             <goal>shade</goal>
                         </goals>
-<!--                        <configuration>-->
-<!--                            <relocations>-->
-<!--                                <relocation>-->
-<!--                                    <pattern>dev.jorel.commandapi</pattern>-->
-<!--                                    <shadedPattern>ch.eneas.flips.shaded.commandapi</shadedPattern>-->
-<!--                                </relocation>-->
-<!--                            </relocations>-->
-<!--                        </configuration>-->
+                        <!--                        <configuration>-->
+                        <!--                            <relocations>-->
+                        <!--                                <relocation>-->
+                        <!--                                    <pattern>dev.jorel.commandapi</pattern>-->
+                        <!--                                    <shadedPattern>ch.eneas.flips.shaded.commandapi</shadedPattern>-->
+                        <!--                                </relocation>-->
+                        <!--                            </relocations>-->
+                        <!--                        </configuration>-->
                     </execution>
                 </executions>
             </plugin>
@@ -82,18 +83,18 @@
                 <artifactId>maven-dependency-plugin</artifactId>
                 <version>3.6.1</version>
                 <executions>
-<!--                    <execution>-->
-<!--                        <id>copy-artifact</id>-->
-<!--                        <phase>install</phase>-->
-<!--                        <goals>-->
-<!--                            <goal>copy</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <artifact>${project.groupId}:${project.artifactId}:${project.version}</artifact>-->
-<!--                            <outputDirectory>target/modules</outputDirectory>-->
-<!--                            <stripVersion>true</stripVersion>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
+                    <!--                    <execution>-->
+                    <!--                        <id>copy-artifact</id>-->
+                    <!--                        <phase>install</phase>-->
+                    <!--                        <goals>-->
+                    <!--                            <goal>copy</goal>-->
+                    <!--                        </goals>-->
+                    <!--                        <configuration>-->
+                    <!--                            <artifact>${project.groupId}:${project.artifactId}:${project.version}</artifact>-->
+                    <!--                            <outputDirectory>target/modules</outputDirectory>-->
+                    <!--                            <stripVersion>true</stripVersion>-->
+                    <!--                        </configuration>-->
+                    <!--                    </execution>-->
                 </executions>
             </plugin>
             <plugin>
@@ -108,32 +109,32 @@
                     </archive>
                 </configuration>
             </plugin>
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-antrun-plugin</artifactId>-->
-<!--                <version>3.1.0</version>-->
-<!--                <executions>-->
-<!--                    <execution>-->
-<!--                        <id>copy-child-artifacts</id>-->
-<!--                        <phase>package</phase>-->
-<!--                        <configuration>-->
-<!--                            <target>-->
-<!--                                <mkdir dir="${project.build.directory}/modules" />-->
-<!--                                <copy todir="${project.build.directory}/modules" flatten="true">-->
-<!--                                    <fileset dir="${basedir}">-->
-<!--                                        <include name="**/target/*.jar"/>-->
-<!--                                        <exclude name="target/**"/>-->
-<!--                                        <exclude name="**/original-*.jar"/>-->
-<!--                                    </fileset>-->
-<!--                                </copy>-->
-<!--                            </target>-->
-<!--                        </configuration>-->
-<!--                        <goals>-->
-<!--                            <goal>run</goal>-->
-<!--                        </goals>-->
-<!--                    </execution>-->
-<!--                </executions>-->
-<!--            </plugin>-->
+            <!--            <plugin>-->
+            <!--                <groupId>org.apache.maven.plugins</groupId>-->
+            <!--                <artifactId>maven-antrun-plugin</artifactId>-->
+            <!--                <version>3.1.0</version>-->
+            <!--                <executions>-->
+            <!--                    <execution>-->
+            <!--                        <id>copy-child-artifacts</id>-->
+            <!--                        <phase>package</phase>-->
+            <!--                        <configuration>-->
+            <!--                            <target>-->
+            <!--                                <mkdir dir="${project.build.directory}/modules" />-->
+            <!--                                <copy todir="${project.build.directory}/modules" flatten="true">-->
+            <!--                                    <fileset dir="${basedir}">-->
+            <!--                                        <include name="**/target/*.jar"/>-->
+            <!--                                        <exclude name="target/**"/>-->
+            <!--                                        <exclude name="**/original-*.jar"/>-->
+            <!--                                    </fileset>-->
+            <!--                                </copy>-->
+            <!--                            </target>-->
+            <!--                        </configuration>-->
+            <!--                        <goals>-->
+            <!--                            <goal>run</goal>-->
+            <!--                        </goals>-->
+            <!--                    </execution>-->
+            <!--                </executions>-->
+            <!--            </plugin>-->
 
         </plugins>
         <resources>
@@ -177,6 +178,18 @@
             <artifactId>lombok</artifactId>
             <version>1.18.38</version>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>6.1.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.7</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
