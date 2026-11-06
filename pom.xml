@@ -8,7 +8,7 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <commandapi.version>11.1.0</commandapi.version>
+        <flips-loader.version>1.0.3</flips-loader.version>
     </properties>
 
     <modules>
@@ -177,18 +177,6 @@
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
             <version>1.21.10-R0.1-SNAPSHOT</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.jorel</groupId>
-            <artifactId>commandapi-paper-shade</artifactId>
-            <version>${commandapi.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>dev.jorel</groupId>
-            <artifactId>commandapi-paper-annotations</artifactId>
-            <version>${commandapi.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
