@@ -8,6 +8,7 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <commandapi.version>11.1.0</commandapi.version>
     </properties>
 
     <modules>
@@ -68,14 +69,28 @@
                         <goals>
                             <goal>shade</goal>
                         </goals>
-                        <!--                        <configuration>-->
-                        <!--                            <relocations>-->
-                        <!--                                <relocation>-->
-                        <!--                                    <pattern>dev.jorel.commandapi</pattern>-->
-                        <!--                                    <shadedPattern>ch.eneas.flips.shaded.commandapi</shadedPattern>-->
-                        <!--                                </relocation>-->
-                        <!--                            </relocations>-->
-                        <!--                        </configuration>-->
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <exclude>META-INF/maven/**</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>LICENSE*</exclude>
+                                        <exclude>module-info.class</exclude>
+                                        <exclude>META-INF/versions/*/module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer
+                                        implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
@@ -167,12 +182,14 @@
         <dependency>
             <groupId>dev.jorel</groupId>
             <artifactId>commandapi-paper-shade</artifactId>
-            <version>11.1.0</version>
+            <version>${commandapi.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>dev.jorel</groupId>
             <artifactId>commandapi-paper-annotations</artifactId>
-            <version>11.0.0</version>
+            <version>${commandapi.version}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
