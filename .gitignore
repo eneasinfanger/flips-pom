@@ -5,3 +5,15 @@ dependency-reduced-pom.xml
 testing
 *.patch
 *.stackdump
+/FlipsAiCore/
+/FlipsAlias/
+/FlipsChatGame/
+/FlipsFun/
+/FlipsLibs/
+/FlipsLoader/
+/FlipsNpcs/
+/FlipsPerms/
+/FlipsPlugger/
+/FlipsPocketHomes/
+/FlipsRPG/
+/FlipsTimer/
