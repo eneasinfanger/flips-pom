@@ -28,3 +28,9 @@
 [submodule "Plugger"]
 	path = Plugger
 	url = .\\Plugger\\
+[submodule "FlipsNpcs"]
+	path = FlipsNpcs
+	url = .\\FlipsNpcs\\
+[submodule "FlipsAiCore"]
+	path = FlipsAiCore
+	url = .\\FlipsAiCore\\

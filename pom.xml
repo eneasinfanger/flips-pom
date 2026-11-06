@@ -13,7 +13,8 @@
     <modules>
         <module>FlipsAlias</module>
         <module>FlipsChatGame</module>
-        <module>FlipsAiRpg</module>
+        <module>FlipsAiCore</module>
+        <module>FlipsNpcs</module>
         <module>FlipsFun</module>
         <module>FlipsLibs</module>
         <module>FlipsLoader</module>
