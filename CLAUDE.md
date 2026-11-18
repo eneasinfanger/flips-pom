@@ -42,6 +42,10 @@ Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend 
 
 - Javadoc only on public API. For package-private or protected members only when necessary, and kept concise. Never on private members.
 - Use Lombok where it fits (e.g. `@UtilityClass` instead of a private constructor and `final`). Members of a `@UtilityClass` that are statically imported must be declared `static` explicitly.
+- Comments only where necessary; remove them when they become outdated.
+- Pass state explicitly as parameters instead of reading it from mutable (e.g. nullable "currently running") fields. Unavoidable shared state goes into a small dedicated class.
+- Java names should read like Java, not Kotlin (e.g. no `*Scope` for a class that runs actions).
+- Lambda parameters get a short name (e.g. `s`) if the lambda is a one-liner or the parameter is used once right away.
 
 ## Tests
 
@@ -56,3 +60,4 @@ Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend 
 - No `Co-Authored-By` line.
 - Bump a version in its own `Release x.y.z` commit after all changes for that release, not together with a feature.
 - Ask before implementing decisions with several options or big changes.
+- Only commit when explicitly asked to. Permission for one commit does not cover follow-up changes.
