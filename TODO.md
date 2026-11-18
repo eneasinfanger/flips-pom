@@ -2,12 +2,6 @@
 
 Known bugs and loose ends found while analysing the modules. Remove an entry once it is fixed.
 
-## FlipsLoader
-- [ ] `Instantiator.createNewInstance`: the guard for non-static nested `@Injectable` classes is inverted. It throws when the declaring class *is* `@Injectable` or the plugin.
-- [ ] `injectFields` only scans `getDeclaredFields()`, so `@Inject` fields declared in superclasses are never injected.
-- [ ] The `commandapi-annotations` processor version in the parent pom differs from the CommandAPI runtime version that FlipsLoader shades.
-- [ ] The version in the `README.md` dependency snippet is stale.
-
 ## FlipsLibs
 - [ ] `JsonStorage.load` never closes its `FileReader`.
 - [ ] `JsonStorage`/`YamlStorage` don't create parent directories on store; `ObjectStorage`/`TextListStorage` do.
