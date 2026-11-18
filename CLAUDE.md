@@ -30,3 +30,29 @@ Test server scripts (Windows, in `testing/`): `start.bat` runs clean â†’ build â
 ## Adding a module
 
 Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend on FlipsLoader and FlipsLibs. Add its jar to `testing/copy.bat` and `testing/clean.bat`.
+
+## Using FlipsLoader (2.0+)
+
+- Listeners, services and command registers are only discovered if they are `@Injectable`.
+- By default, only the package of the plugin main class (and its sub-packages) is scanned.
+- CommandAPI is an optional dependency: a plugin that uses `CommandRegister` must add `commandapi-paper-shade` itself.
+- Initialization fails fast and rolls back. Errors in `startup()` or during command/listener registration stop the plugin's init.
+
+## Code conventions
+
+- Javadoc only on public API. For package-private or protected members only when necessary, and kept concise. Never on private members.
+- Use Lombok where it fits (e.g. `@UtilityClass` instead of a private constructor and `final`). Members of a `@UtilityClass` that are statically imported must be declared `static` explicitly.
+
+## Tests
+
+- Add unit tests while changing code, not at the end. Only for logic that can be tested without Paper/the server. Not everything needs a test. Keep them simple.
+- Name tests `method_when_then` (or `feature_when_then`).
+- Structure tests with `// arrange`, `// act`, `// assert` comments, without empty lines before `// act` or `// assert`.
+
+## Commits
+
+- Keep commits small. Related changes may be grouped.
+- Subject: imperative and capitalized, without a trailing period (see `git log`). Body: plain sentences without manual line breaks.
+- No `Co-Authored-By` line.
+- Bump a version in its own `Release x.y.z` commit after all changes for that release, not together with a feature.
+- Ask before implementing decisions with several options or big changes.
