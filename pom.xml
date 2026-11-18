@@ -9,6 +9,7 @@
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <flips-loader.version>1.0.3</flips-loader.version>
+        <commandapi.version>12.1.0</commandapi.version>
     </properties>
 
     <modules>
@@ -49,7 +50,7 @@
                         <path>
                             <groupId>dev.jorel</groupId>
                             <artifactId>commandapi-annotations</artifactId>
-                            <version>9.4.1</version>
+                            <version>${commandapi.version}</version>
                         </path>
                         <path>
                             <groupId>org.projectlombok</groupId>
