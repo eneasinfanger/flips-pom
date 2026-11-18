@@ -15,7 +15,7 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 
 ## Parent pom
 
-The parent pom provides paper-api (provided), Lombok, the CommandAPI annotation processor, shading and **resource filtering** (`${...}` in `plugin.yml`/configs is substituted). Kotlin modules configure the Kotlin compiler themselves (copy the block from an existing Kotlin module). A module needs `junit-jupiter-engine` in its own pom for tests to run.
+The parent pom provides paper-api (provided), Lombok, shading and **resource filtering** (`${...}` in `plugin.yml`/configs is substituted). Kotlin modules configure the Kotlin compiler themselves (copy the block from an existing Kotlin module). A module needs `junit-jupiter-engine` in its own pom for tests to run.
 
 ## Commands (from the repo root)
 
