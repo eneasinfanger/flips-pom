@@ -17,6 +17,7 @@
         <module>FlipsAiCore</module>
         <module>FlipsNpcs</module>
         <module>FlipsFun</module>
+        <module>FlipsKotlin</module>
         <module>FlipsLibs</module>
         <module>FlipsLoader</module>
         <module>FlipsTimer</module>
