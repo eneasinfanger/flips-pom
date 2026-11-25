@@ -9,6 +9,7 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 - `FlipsLoader`: an in-house dependency-injection framework that every plugin shades in. It is standalone (no parent pom) and published via JitPack. Plugins reference it through the parent property `flips-loader.version`.
 - `FlipsLibs`: shared utilities, shaded into every plugin.
 - `FlipsAiCore` (local LLM) and `FlipsNpcs` (NPCs) are Kotlin plugins that expose APIs to other plugins. `FlipsRPG` (Kotlin) builds on both. `FlipsKotlin` is a plugin that provides the Kotlin libraries to all of them.
+- `FlipsHttp` (Java) is a library plugin with a shared, hardened HTTP server for other plugins, meant to run behind a reverse proxy.
 - The remaining `Flips*` modules are independent Java plugins.
 - `copy-modules`: must stay the **last** module. It collects every built plugin jar into `target/modules/`.
 - `testing/`: a local Paper test server (git-ignored).
