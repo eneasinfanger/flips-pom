@@ -8,13 +8,14 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <flips-loader.version>2.0.0</flips-loader.version>
+        <flips-loader.version>2.1.0</flips-loader.version>
         <commandapi.version>12.1.0</commandapi.version>
     </properties>
 
     <modules>
         <module>FlipsAlias</module>
         <module>FlipsChatGame</module>
+        <module>FlipsCommands</module>
         <module>FlipsAiCore</module>
         <module>FlipsNpcs</module>
         <module>FlipsFun</module>
@@ -165,6 +166,7 @@
                 <groupId>dev.jorel</groupId>
                 <artifactId>commandapi-paper-shade</artifactId>
                 <version>${commandapi.version}</version>
+                <scope>provided</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>
