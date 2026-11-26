@@ -23,6 +23,7 @@
         <module>FlipsKotlin</module>
         <module>FlipsLibs</module>
         <module>FlipsLoader</module>
+        <module>FlipsMcp</module>
         <module>FlipsTimer</module>
         <module>FlipsPerms</module>
         <module>FlipsRPG</module>
