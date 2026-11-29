@@ -16,6 +16,7 @@
         <module>FlipsAlias</module>
         <module>FlipsChatGame</module>
         <module>FlipsCommands</module>
+        <module>FlipsDev</module>
         <module>FlipsAiCore</module>
         <module>FlipsNpcs</module>
         <module>FlipsFun</module>

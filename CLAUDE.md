@@ -12,7 +12,8 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 - `FlipsHttp` (Java) is a library plugin with a shared, hardened HTTP server for other plugins, meant to run behind a reverse proxy.
 - The remaining `Flips*` modules are independent Java plugins.
 - `copy-modules`: must stay the **last** module. It collects every built plugin jar into `target/modules/`.
-- `testing/`: a local Paper test server (git-ignored).
+- `FlipsDev`: a development plugin that adds `/dev` to the test server (see below).
+- `testing/`: a local Paper test server (git-ignored), managed by `tools/TestServer.java`.
 
 ## Parent pom
 
@@ -26,11 +27,11 @@ mvn clean install -pl <Module> -pl copy-modules -am    # build one module + deps
 mvn test -pl <Module> -am -Dtest=Class#method -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
-Test server scripts (Windows, in `testing/`): `start.bat` runs clean → build → copy and then starts the server with a debugger on port 5005. `buildflipsmodule.bat` builds a single module. `copy.bat` and `clean.bat` hold a **hard-coded list of plugin jars**: a new module must be added there.
+Test server: `java tools/TestServer.java [module | --no-build]` (Java 25, no compile step, also runs from `tools/`). It builds all modules or one (with `-am`), replaces their plugin jars in the server's `plugins/` and starts the server with a debugger on port 5005. Plugin jars are recognized by their `plugin.yml`, so a new module needs no extra setup. The server keeps the console. In-game or in the console, `/dev rebuild [module]` and `/dev restart` (from `FlipsDev`) ask the script to rebuild while the server keeps running, then restart it. If the server stops on its own, the script exits. The server directory and JVM args are set in the untracked `tools/testserver.properties`, which is created on the first run.
 
 ## Adding a module
 
-Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend on FlipsLoader and FlipsLibs. Add its jar to `testing/copy.bat` and `testing/clean.bat`.
+Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend on FlipsLoader and FlipsLibs.
 
 ## Using FlipsLoader (2.0+)
 
