@@ -4,14 +4,13 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 
 ## Structure
 
-- **Each `Flips*/` folder is its own nested git repo** and is git-ignored here. The root repo tracks only the parent build files (`pom.xml`, `copy-modules/`) and top-level docs. Commit inside the subproject you changed.
+- **Each `Flips*/` folder is its own nested git repo** and is git-ignored here. The root repo tracks only the parent `pom.xml`, `tools/` and top-level docs. Commit inside the subproject you changed.
 - Each subproject has its own `CLAUDE.md`.
 - `FlipsLoader`: an in-house dependency-injection framework that every plugin shades in. It is standalone (no parent pom) and published via JitPack. Plugins reference it through the parent property `flips-loader.version`.
 - `FlipsLibs`: shared utilities, shaded into every plugin.
 - `FlipsAiCore` (local LLM) and `FlipsNpcs` (NPCs) are Kotlin plugins that expose APIs to other plugins. `FlipsRPG` (Kotlin) builds on both. `FlipsKotlin` is a plugin that provides the Kotlin libraries to all of them.
 - `FlipsHttp` (Java) is a library plugin with a shared, hardened HTTP server for other plugins, meant to run behind a reverse proxy.
 - The remaining `Flips*` modules are independent Java plugins.
-- `copy-modules`: must stay the **last** module. It collects every built plugin jar into `target/modules/`.
 - `FlipsDev`: a development plugin that adds `/dev` to the test server (see below).
 - `testing/`: a local Paper test server (git-ignored), managed by `tools/TestServer.java`.
 
@@ -23,7 +22,7 @@ The parent pom provides paper-api (provided), Lombok, shading and **resource fil
 
 ```bash
 mvn package -DskipTests                                # build everything
-mvn clean install -pl <Module> -pl copy-modules -am    # build one module + deps, collect its jar
+mvn clean package -pl <Module> -am -DskipTests         # build one module + deps
 mvn test -pl <Module> -am -Dtest=Class#method -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
@@ -31,7 +30,7 @@ Test server: `java tools/TestServer.java [module | --no-build]` (Java 25, no com
 
 ## Adding a module
 
-Create it as a nested repo. Add it to `<modules>` before `copy-modules`. Depend on FlipsLoader and FlipsLibs.
+Create it as a nested repo. Add it to `<modules>`. Depend on FlipsLoader and FlipsLibs.
 
 ## Using FlipsLoader (2.0+)
 

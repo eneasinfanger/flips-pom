@@ -30,9 +30,6 @@
         <module>FlipsRPG</module>
         <module>FlipsPlugger</module>
         <module>FlipsPocketHomes</module>
-
-        <!-- MUST ALWAYS BE LAST -->
-        <module>copy-modules</module>
     </modules>
 
     <build>
