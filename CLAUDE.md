@@ -4,7 +4,7 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 
 ## Structure
 
-- **Each `Flips*/` folder is its own nested git repo** and is git-ignored here. The root repo tracks only the parent `pom.xml`, `tools/` and top-level docs. Commit inside the subproject you changed.
+- **Each `Flips*/` module is its own git repo and lives next to this folder in `plugins/`.** This repo tracks only the parent `pom.xml` (`ch.eneas:Flips`, no `<modules>`) and top-level docs. Modules use it with an empty `<relativePath/>`, so it is always resolved from the local Maven repo: run `mvn -N install` here after changing it. `plugins/pom.xml` is an untracked aggregator (`flips-all`) that only lists the modules for building them together. Commit inside the subproject you changed.
 - Each subproject has its own `CLAUDE.md`.
 - `FlipsLoader`: an in-house dependency-injection framework that every plugin shades in. It is standalone (no parent pom) and published via JitPack. Plugins reference it through the parent property `flips-loader.version`.
 - `FlipsLibs`: shared utilities, shaded into every plugin.
@@ -12,25 +12,26 @@ A Maven multi-module parent for a set of Paper Minecraft plugins.
 - `FlipsHttp` (Java) is a library plugin with a shared, hardened HTTP server for other plugins, meant to run behind a reverse proxy.
 - The remaining `Flips*` modules are independent Java plugins.
 - `FlipsDev`: a development plugin that adds `/dev` to the test server (see below).
-- `testing/`: a local Paper test server (git-ignored), managed by `tools/TestServer.java`.
+- `testing/`: a local Paper test server (git-ignored), managed by the shared `TestServer` script in `minecraft/tools/TestServer`.
 
 ## Parent pom
 
 The parent pom provides paper-api (provided), Lombok, shading and **resource filtering** (`${...}` in `plugin.yml`/configs is substituted). Kotlin modules configure the Kotlin compiler themselves (copy the block from an existing Kotlin module) and get the Kotlin libraries from `FlipsKotlin` (`provided` scope plus `depend: [FlipsKotlin]`) instead of shading them. A module needs `junit-jupiter-engine` in its own pom for tests to run.
 
-## Commands (from the repo root)
+## Commands (from `plugins/`, the folder with the aggregator pom)
 
 ```bash
-mvn package -DskipTests                                # build everything
+mvn package -DskipTests                                   # build everything
 mvn clean package -pl <Module> -am -DskipTests         # build one module + deps
 mvn test -pl <Module> -am -Dtest=Class#method -Dsurefire.failIfNoSpecifiedTests=false
+(cd Flips && mvn -N install)                              # install the parent pom into ~/.m2 after changing it
 ```
 
-Test server: `java tools/TestServer.java [module | --no-build]` (Java 25, no compile step, also runs from `tools/`). It builds all modules or one (with `-am`), replaces their plugin jars in the server's `plugins/` and starts the server with a debugger on port 5005. Plugin jars are recognized by their `plugin.yml`, so a new module needs no extra setup. The server keeps the console. In-game or in the console, `/dev rebuild [module]` and `/dev restart` (from `FlipsDev`) ask the script to rebuild while the server keeps running, then restart it. If the server stops on its own, the script exits. The server directory and JVM args are set in the untracked `tools/testserver.properties`, which is created on the first run.
+Test server: run `java ../tools/TestServer/TestServer.java [module | --no-build]` (see its header) from `plugins/`. The script reads the modules from the aggregator pom.
 
 ## Adding a module
 
-Create it as a nested repo. Add it to `<modules>`. Depend on FlipsLoader and FlipsLibs.
+Create it as its own repo in `plugins/`. Add it to the aggregator `plugins/pom.xml`, use `ch.eneas:Flips` as parent with `<relativePath/>`. Depend on FlipsLoader and FlipsLibs.
 
 ## Using FlipsLoader (2.0+)
 

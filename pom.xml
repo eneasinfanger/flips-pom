@@ -12,35 +12,9 @@
         <commandapi.version>12.1.0</commandapi.version>
     </properties>
 
-    <modules>
-        <module>FlipsAlias</module>
-        <module>FlipsChatGame</module>
-        <module>FlipsCommands</module>
-        <module>FlipsDev</module>
-        <module>FlipsAiCore</module>
-        <module>FlipsNpcs</module>
-        <module>FlipsFun</module>
-        <module>FlipsHttp</module>
-        <module>FlipsKotlin</module>
-        <module>FlipsLibs</module>
-        <module>FlipsLoader</module>
-        <module>FlipsMcp</module>
-        <module>FlipsTimer</module>
-        <module>FlipsPerms</module>
-        <module>FlipsRPG</module>
-        <module>FlipsPlugger</module>
-        <module>FlipsPocketHomes</module>
-    </modules>
-
     <build>
         <defaultGoal>clean package</defaultGoal>
         <plugins>
-            <!--            <plugin>-->
-            <!--                <artifactId>maven-clean-plugin</artifactId>-->
-            <!--                <configuration>-->
-            <!--                    <skip>true</skip>-->
-            <!--                </configuration>-->
-            <!--            </plugin>-->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -94,25 +68,6 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.6.1</version>
-                <executions>
-                    <!--                    <execution>-->
-                    <!--                        <id>copy-artifact</id>-->
-                    <!--                        <phase>install</phase>-->
-                    <!--                        <goals>-->
-                    <!--                            <goal>copy</goal>-->
-                    <!--                        </goals>-->
-                    <!--                        <configuration>-->
-                    <!--                            <artifact>${project.groupId}:${project.artifactId}:${project.version}</artifact>-->
-                    <!--                            <outputDirectory>target/modules</outputDirectory>-->
-                    <!--                            <stripVersion>true</stripVersion>-->
-                    <!--                        </configuration>-->
-                    <!--                    </execution>-->
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.4.1</version>
                 <configuration>
@@ -123,33 +78,6 @@
                     </archive>
                 </configuration>
             </plugin>
-            <!--            <plugin>-->
-            <!--                <groupId>org.apache.maven.plugins</groupId>-->
-            <!--                <artifactId>maven-antrun-plugin</artifactId>-->
-            <!--                <version>3.1.0</version>-->
-            <!--                <executions>-->
-            <!--                    <execution>-->
-            <!--                        <id>copy-child-artifacts</id>-->
-            <!--                        <phase>package</phase>-->
-            <!--                        <configuration>-->
-            <!--                            <target>-->
-            <!--                                <mkdir dir="${project.build.directory}/modules" />-->
-            <!--                                <copy todir="${project.build.directory}/modules" flatten="true">-->
-            <!--                                    <fileset dir="${basedir}">-->
-            <!--                                        <include name="**/target/*.jar"/>-->
-            <!--                                        <exclude name="target/**"/>-->
-            <!--                                        <exclude name="**/original-*.jar"/>-->
-            <!--                                    </fileset>-->
-            <!--                                </copy>-->
-            <!--                            </target>-->
-            <!--                        </configuration>-->
-            <!--                        <goals>-->
-            <!--                            <goal>run</goal>-->
-            <!--                        </goals>-->
-            <!--                    </execution>-->
-            <!--                </executions>-->
-            <!--            </plugin>-->
-
         </plugins>
         <resources>
             <resource>
